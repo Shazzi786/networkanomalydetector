@@ -61,7 +61,7 @@ Since this tool uses `tshark`, you can list all available interfaces on your mac
     ip a
 
 ## Testing 
-you can test the detection algorithms locally using two terminal windows or tabs 
+You can test the detection algorithms locally using two terminal windows or tabs 
 1. Start the detector in the First Terminal on the Loopback interface (-i lo)
 
 2. In the Second Terminal trigger the attacks:
