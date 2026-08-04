@@ -3,6 +3,7 @@ import asyncio
 import logging
 import json
 import time
+import argparse
 from datetime import datetime
 from collections import defaultdict
 
@@ -121,6 +122,19 @@ class AnomalyDetector:
             self.alert_log("SYSTEM_AUDIT", "localhost", f"AnomalyDetector stopped by user.")
 
 if __name__ == "__main__":
-    # This matches the execution guard we talked about!
-    lo_detector = AnomalyDetector('lo')
-    lo_detector.capture_start()
+    if __name__ == "__main__":
+        # command line interface setup
+        parser = argparse.ArgumentParser(description="Network Anomaly Detector - Blue Team Security Tool")
+
+        # Require the user to provide an interface flag (-i or --interface)
+        parser.add_argument("-i", "--interface", required=True, help="Interface to sniff (e.g., 'lo', or 'wlp0sf3')")
+
+        # Optional flag for a custom log file location (-l or --log)
+        parser.add_argument("-l", "--log", default="alerts.log", help="Path to save the JSON log file")
+
+        # parse the commands typed in the terminal
+        args = parser.parse_args()
+
+        # Now args.log exists and this will work perfectly!
+        detector = AnomalyDetector(interface_name=args.interface, log_file=args.log)
+        detector.capture_start()
