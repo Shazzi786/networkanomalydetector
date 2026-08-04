@@ -5,7 +5,7 @@
     <list default="true" id="51a00cca-a591-4083-bc2b-492b8c918497" name="Changes" comment="" />
 =======
     <list default="true" id="51a00cca-a591-4083-bc2b-492b8c918497" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/alerts.log" beforeDir="false" afterPath="$PROJECT_DIR$/alerts.log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/detection.py" beforeDir="false" afterPath="$PROJECT_DIR$/detection.py" afterDir="false" />
     </list>
 >>>>>>> 41e4653 (Added logs, flood detection, and port  scan detection)

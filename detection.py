@@ -15,10 +15,11 @@ class AnomalyDetector:
         # Thresholds are instance variables
         self.flood_threshold = 10
         self.port_scan_threshold = 5
+        self.time_window = 10
 
         # State trackers are isolated to this specific detector
-        self.icmp_counts = defaultdict(int)
-        self.port_scans = defaultdict(set)
+        self.icmp_tracker = defaultdict(list)
+        self.port_scan_tracker = defaultdict(list)
 
         #logging setup
         self.logger = logging.getLogger('AnomalyDetector')
@@ -39,10 +40,11 @@ class AnomalyDetector:
             "Source_IP": src_ip,
             "Details": details
         }
+        self.logger.info(json.dumps(alert_date))
 
-        with open(self.log_file, "a") as f:
-            f.write(json.dumps(alert_date) + "\n")
-            f.flush()
+        for handler in self.logger.handlers:
+            handler.flush()
+
 
         print(f"\n Security Alert: {alert_type} detected from {src_ip} ({details}) \n")
 
@@ -56,6 +58,8 @@ class AnomalyDetector:
         protocol = packet.transport_layer if packet.transport_layer else packet.highest_layer
         size = packet.length
 
+        current_time = time.time()
+
         # --- PORT SCAN DETECTION ---
         if protocol in ['TCP', 'UDP']:
             try:
@@ -63,12 +67,20 @@ class AnomalyDetector:
                 dst_port = packet[protocol].dstport
                 print(f"[{protocol}] {src_ip}:{src_port} --> {dst_ip}:{dst_port} | Size: {size} bytes")
 
-                self.port_scans[src_ip].add(dst_port)
+                # trackers the timestamp and port
+                self.port_scan_tracker[src_ip].append((current_time, dst_port))
 
-                if len(self.port_scans[src_ip]) >= self.port_scan_threshold:
+                self.port_scan_tracker[src_ip] = [
+                    (t, p) for t, p in self.port_scan_tracker[src_ip]
+                    if current_time -t <= self.time_window
+                ]
+
+                unique_ports = set(p for t, p in self.port_scan_tracker[src_ip])
+
+                if len(unique_ports) >= self.port_scan_threshold:
                     # CHANGED: Now we use the alert_log function instead of print!
-                    self.alert_log("Port Scan", src_ip, f"Hit {self.port_scan_threshold} or more unique ports")
-                    self.port_scans[src_ip].clear()
+                    self.alert_log("Port Scan", src_ip, f"Hit {len(unique_ports)} unique ports in {self.time_window}s")
+                    self.port_scan_tracker[src_ip].clear()
             except AttributeError:
                 # Catch edge cases where port attributes might be missing
                 pass
@@ -79,11 +91,16 @@ class AnomalyDetector:
 
         # --- ICMP FLOOD DETECTION ---
         if protocol == 'ICMP':
-            self.icmp_counts[src_ip] += 1
-            if self.icmp_counts[src_ip] >= self.flood_threshold:
+            self.icmp_tracker[src_ip].append(current_time)
+
+            self.icmp_tracker[src_ip] = [
+                t for t in self.icmp_tracker[src_ip]
+                if current_time - t <= self.time_window
+            ]
+            if len(self.icmp_tracker[src_ip]) >= self.flood_threshold:
                 # CHANGED: Now we use the alert_log function instead of print!
                 self.alert_log("ICMP Flood", src_ip, f"Exceeded {self.flood_threshold} packets")
-                self.icmp_counts[src_ip] = 0
+                self.icmp_tracker[src_ip].clear()
 
     def capture_start(self):
         """Starts the capture loop."""
@@ -105,5 +122,5 @@ class AnomalyDetector:
 
 if __name__ == "__main__":
     # This matches the execution guard we talked about!
-    lo_detector = AnomalyDetector('wlp0s20f3')
+    lo_detector = AnomalyDetector('lo')
     lo_detector.capture_start()
