@@ -12,3 +12,6 @@
 {"timestamp": "2026-08-03T13:52:28.294821", "alert_type": "ICMP Flood", "Source_IP": "192.168.1.254", "Details": "Exceeded 10 packets"}
 {"timestamp": "2026-08-03T13:52:28.297245", "alert_type": "ICMP Flood", "Source_IP": "192.168.1.83", "Details": "Exceeded 10 packets"}
 {"timestamp": "2026-08-03T13:52:41.383277", "alert_type": "SYSTEM_AUDIT", "Source_IP": "localhost", "Details": "AnomalyDetector stopped by user."}
+{"timestamp": "2026-08-03T19:39:25.707726", "alert_type": "SYSTEM_AUDIT", "Source_IP": "localhost", "Details": "AnomalyDetector started on interface: wlp0s20f3"}
+{"timestamp": "2026-08-03T19:39:43.366651", "alert_type": "Port Scan", "Source_IP": "192.168.1.254", "Details": "Hit 5 unique ports in 10s"}
+{"timestamp": "2026-08-03T19:40:09.334736", "alert_type": "SYSTEM_AUDIT", "Source_IP": "localhost", "Details": "AnomalyDetector stopped by user."}
