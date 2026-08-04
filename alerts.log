@@ -1,0 +1,14 @@
+{"timestamp": "2026-08-03T13:37:26.357644", "alert_type": "SYSTEM_AUDIT", "Source_IP": "localhost", "Details": "AnomalyDetector started on interface: lo"}
+{"timestamp": "2026-08-03T13:37:35.936631", "alert_type": "SYSTEM_AUDIT", "Source_IP": "localhost", "Details": "AnomalyDetector stopped by user."}
+{"timestamp": "2026-08-03T13:38:09.189893", "alert_type": "SYSTEM_AUDIT", "Source_IP": "localhost", "Details": "AnomalyDetector started on interface: lo"}
+{"timestamp": "2026-08-03T13:38:23.544605", "alert_type": "SYSTEM_AUDIT", "Source_IP": "localhost", "Details": "AnomalyDetector stopped by user."}
+{"timestamp": "2026-08-03T13:40:30.628389", "alert_type": "SYSTEM_AUDIT", "Source_IP": "localhost", "Details": "AnomalyDetector started on interface: wlp0s20f3"}
+{"timestamp": "2026-08-03T13:41:59.513476", "alert_type": "SYSTEM_AUDIT", "Source_IP": "localhost", "Details": "AnomalyDetector stopped by user."}
+{"timestamp": "2026-08-03T13:48:39.169125", "alert_type": "SYSTEM_AUDIT", "Source_IP": "localhost", "Details": "AnomalyDetector started on interface: wlp0s20f3"}
+{"timestamp": "2026-08-03T13:49:51.741136", "alert_type": "SYSTEM_AUDIT", "Source_IP": "localhost", "Details": "AnomalyDetector stopped by user."}
+{"timestamp": "2026-08-03T13:51:59.684160", "alert_type": "SYSTEM_AUDIT", "Source_IP": "localhost", "Details": "AnomalyDetector started on interface: wlp0s20f3"}
+{"timestamp": "2026-08-03T13:52:13.043353", "alert_type": "ICMP Flood", "Source_IP": "192.168.1.254", "Details": "Exceeded 10 packets"}
+{"timestamp": "2026-08-03T13:52:13.044557", "alert_type": "ICMP Flood", "Source_IP": "192.168.1.83", "Details": "Exceeded 10 packets"}
+{"timestamp": "2026-08-03T13:52:28.294821", "alert_type": "ICMP Flood", "Source_IP": "192.168.1.254", "Details": "Exceeded 10 packets"}
+{"timestamp": "2026-08-03T13:52:28.297245", "alert_type": "ICMP Flood", "Source_IP": "192.168.1.83", "Details": "Exceeded 10 packets"}
+{"timestamp": "2026-08-03T13:52:41.383277", "alert_type": "SYSTEM_AUDIT", "Source_IP": "localhost", "Details": "AnomalyDetector stopped by user."}
